@@ -1,0 +1,122 @@
+---
+title: "Your Assessment Title"
+author: "B000000"  # not your student ID!
+date: "2026-11-16"
+format:
+  pdf:
+    documentclass: article
+    pdf-standard: [a-4f, ua-2]
+number-sections: true
+code-line-numbers: true
+---
+
+# Introduction
+
+You should start with a short introduction to the problem. As mentioned in the assessment brief, your introduction to the report only needs to have enough information to justify the hypotheses you make. It is not expected that you explain the deep mechanisms of biomarkers!
+
+What follows is an **example** of how a report might be structured. It does not have to conform to this format exactly provided it completes the required tasks and aligns with the rubric. If you wish to use Quarto, you may find their [authoring guide](https://quarto.org/docs/authoring/markdown-basics.html) helpful.
+
+
+# Preperation
+
+Explain how you prepared the data found in `covariates.xlsx` and `biomarkers.xlsx` prior to carrying out your analysis.
+
+
+# Hypothesis Testing
+
+First key section, tasks related to hypothesis testing.
+
+## Equations
+
+While equations like $y = \beta_0 + \beta_1 x$ can be given in-line, they can also be block formatted:
+
+$$
+  y = \beta_0 + \beta_1 x
+$$ {#eq-example}
+
+Such equations can be referred back to later, _e.g._ @eq-example. Subsections like this one are also a good way to break down the main sections into  tasks. This will help to make your report more readable.
+
+## Tables
+
+If you need to format any information as a table, make sure that it is legible. Formatting doesn't have to be fancy, just basic headers like @tbl-example are fine.
+
+| Tables   |      Are      |    Cool |
+| -------- | :-----------: | ------: |
+| col 1 is |  left-aligned |  $1.6x$ |
+| col 2 is |    centred    |   $\pi$ |
+| col 3 is | right-aligned | $\geq5$ |
+
+: Example Table {#tbl-example}
+
+
+# Regression Modelling
+
+First second key section, tasks related to regression modelling.
+
+## Figures
+
+Any figures include should be sufficiently large that axes and labels are legible. @fig-example is a very basic plot with no formatting, but it is clear.
+
+```{r}
+#| label: fig-example
+#| fig-cap: "Example Plot"
+#| fig-alt: "Scatter plot of 100 data points and the trend line y = 2x."
+#| echo: false
+
+set.seed(1234)
+x <- rnorm(100)
+y <- 2*x + rnorm(100)
+plot(x,y)
+abline(a=0, b=2, col="red")
+```
+
+Any figures should support the argument being made in text. They're not just decoration!
+
+
+# References {-}
+
+Any references must be cited formally, though the specific style does not matter. You should include sufficient detail that I am able to verify the citation.
+
+For example, for the data wrangling and dataset itself respectively, you might cite:
+
+1. Thulin, M. (2024). _Modern Statistics with R_. Second edition. Chapter 5. Chapman & Hall/CRC Press. ISBN 9781032512440.
+2. Moen, A., Lind, A.-L., Thulin, M., Kamali-Moghaddam, M., Røe, C., Gjerstad, J., Gordh, T., Inflammatory Serum Protein Profiling of Patients with Lumbar Radicular Pain One Year after Disc Herniation, _International Journal of Inflammation_, 2016, 3874964, 8 pages, 2016. [doi:10.1155/2016/3874964](https://doi.org/10.1155/2016/3874964)
+
+
+# Appendices {-}
+
+Your submission must have at least two appendices.
+
+## AI Use {-}
+
+The first will be a structured declaration of AI use/non-use. Details of what to write here are given in the project brief so I won't repeat those here.
+
+## Language Code {-}
+
+Sharing code for a programming language is straightforward, it just needs to be typeset in a monospace font; syntax highlighting is a bonus! For example, the R code that is used to produce @fig-example is below.
+
+```r
+set.seed(1234)
+x <- rnorm(100)
+y <- 2*x + rnorm(100)  # add Gaussian error
+plot(x,y)
+abline(a=0, b=2, col="red")
+```
+
+## Tool Formulae {-}
+
+If you are using a tool like Excel or SPSS, then sharing "code" will be a little more laborious. To ensure reproducibility, you must share and explain the formula used to complete each each task.
+
+For example, to calculate a $p$-value, you might use
+
+```excel
+=2*(1 - NORM.S.DIST(B3, TRUE))
+```
+
+and then to perform  a two-tailed paired $t$-test you might use
+
+```excel
+=T.TEST(A1:A10, B1:B10, 2, 2)
+```
+
+You must also share your full spreadsheet, as someone else might their source code.
